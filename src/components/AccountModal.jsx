@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
 
+function formatDateTime(value) {
+  return value ? new Date(value).toLocaleString('en-US') : '-';
+}
+
+function formatDate(value) {
+  return value ? new Date(value).toLocaleDateString('en-US') : '-';
+}
+
 function getInitialFormData(account) {
   if (account) {
     return {
@@ -32,24 +40,24 @@ export default function AccountModal({ account, onClose, onSave, mode = 'add' })
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-xl shadow-xl w-full max-w-md mx-4">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
-          <h2 className="text-lg font-semibold text-gray-800">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111111]/45 p-4 backdrop-blur-sm">
+      <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-black/8 bg-white shadow-[var(--shadow-ample-xl)]">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-black/8 bg-white/95 px-6 py-4 backdrop-blur">
+          <h2 className="text-xl font-bold tracking-[-0.02em] text-[#111111]">
             {isViewMode ? 'Account Details' : account ? 'Edit Account' : 'Add Account'}
           </h2>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-gray-100 rounded-lg text-gray-500"
+            className="rounded-lg p-2 text-[#6d6c6b] hover:bg-[#f4f3ef] hover:text-[#111111]"
           >
             <X size={20} />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-5 p-6">
           {/* Email */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="mb-1 block text-xs font-bold uppercase tracking-[0.14em] text-[#6d6c6b]">
               Email {!isViewMode && '*'}
             </label>
             <input
@@ -58,18 +66,14 @@ export default function AccountModal({ account, onClose, onSave, mode = 'add' })
               readOnly={isViewMode}
               value={formData.email}
               onChange={(e) => handleChange('email', e.target.value)}
-              className={`w-full px-3 py-2 border border-gray-300 rounded-lg outline-none ${
-                isViewMode
-                  ? 'bg-gray-50 cursor-default'
-                  : 'focus:ring-2 focus:ring-blue-500 focus:border-blue-500'
-              }`}
+              className={`ample-input h-11 w-full px-4 text-sm ${isViewMode ? 'cursor-default bg-[#f4f3ef]' : ''}`}
               placeholder="example@email.com"
             />
           </div>
 
           {/* Password */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="mb-1 block text-xs font-bold uppercase tracking-[0.14em] text-[#6d6c6b]">
               Password {!isViewMode && '*'}
             </label>
             <input
@@ -78,30 +82,22 @@ export default function AccountModal({ account, onClose, onSave, mode = 'add' })
               readOnly={isViewMode}
               value={formData.password}
               onChange={(e) => handleChange('password', e.target.value)}
-              className={`w-full px-3 py-2 border border-gray-300 rounded-lg outline-none ${
-                isViewMode
-                  ? 'bg-gray-50 cursor-default'
-                  : 'focus:ring-2 focus:ring-blue-500 focus:border-blue-500'
-              }`}
+              className={`ample-input h-11 w-full px-4 text-sm ${isViewMode ? 'cursor-default bg-[#f4f3ef]' : ''}`}
               placeholder="Password"
             />
           </div>
 
           {/* API Key (optional) */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              API Key <span className="text-gray-400 font-normal">(optional)</span>
+            <label className="mb-1 block text-xs font-bold uppercase tracking-[0.14em] text-[#6d6c6b]">
+              API Key <span className="font-normal normal-case tracking-normal text-[#6d6c6b]">(optional)</span>
             </label>
             <input
               type="text"
               readOnly={isViewMode}
               value={formData.apiKey}
               onChange={(e) => handleChange('apiKey', e.target.value)}
-              className={`w-full px-3 py-2 border border-gray-300 rounded-lg outline-none ${
-                isViewMode
-                  ? 'bg-gray-50 cursor-default'
-                  : 'focus:ring-2 focus:ring-blue-500 focus:border-blue-500'
-              }`}
+              className={`ample-input h-11 w-full px-4 text-sm ${isViewMode ? 'cursor-default bg-[#f4f3ef]' : ''}`}
               placeholder="API Key"
             />
           </div>
@@ -111,58 +107,115 @@ export default function AccountModal({ account, onClose, onSave, mode = 'add' })
             <>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Type</label>
-                  <div className="px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-700">
+                  <label className="mb-1 block text-xs font-bold uppercase tracking-[0.14em] text-[#6d6c6b]">Type</label>
+                  <div className="rounded-xl border border-black/8 bg-[#f4f3ef] px-3 py-2 text-[#111111]">
                     {account.type || '-'}
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Credits</label>
-                  <div className="px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-700">
+                  <label className="mb-1 block text-xs font-bold uppercase tracking-[0.14em] text-[#6d6c6b]">Credits</label>
+                  <div className="rounded-xl border border-black/8 bg-[#f4f3ef] px-3 py-2 text-[#111111]">
                     {account.credits !== undefined ? account.credits : '-'}
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Used</label>
-                  <div className="px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-700">
+                  <label className="mb-1 block text-xs font-bold uppercase tracking-[0.14em] text-[#6d6c6b]">Used</label>
+                  <div className="rounded-xl border border-black/8 bg-[#f4f3ef] px-3 py-2 text-[#111111]">
                     {account.usedCredits !== undefined ? account.usedCredits : '-'}
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Usage</label>
-                  <div className="px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-700">
+                  <label className="mb-1 block text-xs font-bold uppercase tracking-[0.14em] text-[#6d6c6b]">Usage</label>
+                  <div className="rounded-xl border border-black/8 bg-[#f4f3ef] px-3 py-2 text-[#111111]">
                     {account.usage !== undefined ? `${account.usage}%` : '-'}
                   </div>
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Expiry Date</label>
-                <div className="px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-700">
-                  {account.expiresAt
-                    ? new Date(account.expiresAt).toLocaleDateString('en-US')
-                    : '-'}
+                <label className="mb-1 block text-xs font-bold uppercase tracking-[0.14em] text-[#6d6c6b]">Expiry Date</label>
+                <div className="rounded-xl border border-black/8 bg-[#f4f3ef] px-3 py-2 text-[#111111]">
+                  {formatDate(account.expiresAt)}
+                </div>
+              </div>
+              <div className="space-y-3 rounded-xl border border-black/8 bg-[radial-gradient(386.06%_162.79%_at_-13.1926%_-17.1008%,rgba(232,64,13,0.20)_0%,rgba(255,238,216,0.55)_26.1559%,rgba(208,178,255,0.42)_84.1533%)] p-4">
+                <div className="font-bold tracking-[-0.01em] text-[#111111]">Windsurf Usage Summary</div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-medium text-gray-600 mb-1">Daily quota</label>
+                    <div className="px-3 py-2 bg-white border border-orange-100 rounded-lg text-gray-700">
+                      {account.dailyQuotaRemainingPercent !== undefined ? `${account.dailyQuotaRemainingPercent}% remaining` : '-'}
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-gray-600 mb-1">Weekly quota</label>
+                    <div className="px-3 py-2 bg-white border border-orange-100 rounded-lg text-gray-700">
+                      {account.weeklyQuotaRemainingPercent !== undefined ? `${account.weeklyQuotaRemainingPercent}% remaining` : '-'}
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-gray-600 mb-1">Daily reset</label>
+                    <div className="px-3 py-2 bg-white border border-orange-100 rounded-lg text-gray-700 text-xs">
+                      {formatDateTime(account.dailyQuotaResetAt)}
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-gray-600 mb-1">Weekly reset</label>
+                    <div className="px-3 py-2 bg-white border border-orange-100 rounded-lg text-gray-700 text-xs">
+                      {formatDateTime(account.weeklyQuotaResetAt)}
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-gray-600 mb-1">Prompt credits</label>
+                    <div className="px-3 py-2 bg-white border border-orange-100 rounded-lg text-gray-700">
+                      {account.promptCredits !== undefined ? account.promptCredits : '-'}
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-gray-600 mb-1">Flow credits</label>
+                    <div className="px-3 py-2 bg-white border border-orange-100 rounded-lg text-gray-700">
+                      {account.flowCredits !== undefined ? account.flowCredits : '-'}
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-gray-600 mb-1">Plan start</label>
+                    <div className="px-3 py-2 bg-white border border-orange-100 rounded-lg text-gray-700 text-xs">
+                      {formatDateTime(account.planStart)}
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-gray-600 mb-1">Plan end</label>
+                    <div className="px-3 py-2 bg-white border border-orange-100 rounded-lg text-gray-700 text-xs">
+                      {formatDateTime(account.planEnd || account.expiresAt)}
+                    </div>
+                  </div>
+                  <div className="col-span-2">
+                    <label className="block text-xs font-medium text-gray-600 mb-1">Extra usage balance available</label>
+                    <div className="px-3 py-2 bg-white border border-orange-100 rounded-lg text-gray-700">
+                      {account.extraUsageBalance !== undefined ? `$${Number(account.extraUsageBalance).toFixed(2)}` : '-'}
+                    </div>
+                  </div>
                 </div>
               </div>
               {account.refreshToken && (
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Refresh Token</label>
-                  <div className="px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-700 text-xs font-mono break-all max-h-20 overflow-y-auto">
+                  <label className="mb-1 block text-xs font-bold uppercase tracking-[0.14em] text-[#6d6c6b]">Refresh Token</label>
+                  <div className="max-h-20 overflow-y-auto break-all rounded-xl border border-black/8 bg-[#f4f3ef] px-3 py-2 font-mono text-xs text-[#111111]">
                     {account.refreshToken}
                   </div>
                 </div>
               )}
               {account.devinEmail && (
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Devin Email</label>
-                  <div className="px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-700">
+                  <label className="mb-1 block text-xs font-bold uppercase tracking-[0.14em] text-[#6d6c6b]">Devin Email</label>
+                  <div className="rounded-xl border border-black/8 bg-[#f4f3ef] px-3 py-2 text-[#111111]">
                     {account.devinEmail}
                   </div>
                 </div>
               )}
               {account.devinLinkedAt && (
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Devin Linked At</label>
-                  <div className="px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-700">
+                  <label className="mb-1 block text-xs font-bold uppercase tracking-[0.14em] text-[#6d6c6b]">Devin Linked At</label>
+                  <div className="rounded-xl border border-black/8 bg-[#f4f3ef] px-3 py-2 text-[#111111]">
                     {new Date(account.devinLinkedAt).toLocaleString('en-US')}
                   </div>
                 </div>
@@ -172,19 +225,15 @@ export default function AccountModal({ account, onClose, onSave, mode = 'add' })
 
           {/* Note */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Note <span className="text-gray-400 font-normal">(optional)</span>
+            <label className="mb-1 block text-xs font-bold uppercase tracking-[0.14em] text-[#6d6c6b]">
+              Note <span className="font-normal normal-case tracking-normal text-[#6d6c6b]">(optional)</span>
             </label>
             <input
               type="text"
               readOnly={isViewMode}
               value={formData.note}
               onChange={(e) => handleChange('note', e.target.value)}
-              className={`w-full px-3 py-2 border border-gray-300 rounded-lg outline-none ${
-                isViewMode
-                  ? 'bg-gray-50 cursor-default'
-                  : 'focus:ring-2 focus:ring-blue-500 focus:border-blue-500'
-              }`}
+              className={`ample-input h-11 w-full px-4 text-sm ${isViewMode ? 'cursor-default bg-[#f4f3ef]' : ''}`}
               placeholder="Notes"
             />
           </div>
@@ -193,14 +242,14 @@ export default function AccountModal({ account, onClose, onSave, mode = 'add' })
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
+              className="ample-btn-light px-4 py-2 text-sm font-medium"
             >
               {isViewMode ? 'Close' : 'Cancel'}
             </button>
             {!isViewMode && (
               <button
                 type="submit"
-                className="px-4 py-2 text-white bg-blue-500 hover:bg-blue-600 rounded-lg transition-colors"
+                className="ample-btn-dark px-4 py-2 text-sm font-medium"
               >
                 {account ? 'Save' : 'Add'}
               </button>

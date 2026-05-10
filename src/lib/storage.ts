@@ -25,11 +25,30 @@ export interface Account {
   updatedAt?: string;
   devinEmail?: string;
   devinLinkedAt?: string;
+  devinToken?: string;
+  devinUserId?: string;
+  windsurfSessionToken?: string;
+  windsurfAuth1Token?: string;
+  windsurfAccountId?: string;
+  windsurfOrgId?: string;
+  promptCredits?: number;
+  flowCredits?: number;
+  remainingCredits?: number;
+  dailyQuotaRemainingPercent?: number;
+  weeklyQuotaRemainingPercent?: number;
+  dailyQuotaResetAt?: string;
+  weeklyQuotaResetAt?: string;
+  planStart?: string;
+  planEnd?: string;
+  extraUsageBalance?: number;
 }
 
 export const Storage = {
   getAccounts(): { success: boolean; accounts: Account[]; error?: string } {
     try {
+      if (typeof localStorage === 'undefined') {
+        return { success: true, accounts: [] };
+      }
       const data = localStorage.getItem(ACCOUNTS_KEY);
       if (data) {
         const accounts = JSON.parse(data);
@@ -84,6 +103,20 @@ export const Storage = {
         createdAt: new Date().toISOString(),
         devinEmail: account.devinEmail || '',
         devinLinkedAt: account.devinLinkedAt || '',
+        windsurfSessionToken: account.windsurfSessionToken || '',
+        windsurfAuth1Token: account.windsurfAuth1Token || '',
+        windsurfAccountId: account.windsurfAccountId || '',
+        windsurfOrgId: account.windsurfOrgId || '',
+        promptCredits: account.promptCredits,
+        flowCredits: account.flowCredits,
+        remainingCredits: account.remainingCredits,
+        dailyQuotaRemainingPercent: account.dailyQuotaRemainingPercent,
+        weeklyQuotaRemainingPercent: account.weeklyQuotaRemainingPercent,
+        dailyQuotaResetAt: account.dailyQuotaResetAt || '',
+        weeklyQuotaResetAt: account.weeklyQuotaResetAt || '',
+        planStart: account.planStart || '',
+        planEnd: account.planEnd || '',
+        extraUsageBalance: account.extraUsageBalance,
       };
 
       accounts.push(newAccount);

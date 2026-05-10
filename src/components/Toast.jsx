@@ -8,15 +8,15 @@ const icons = {
 };
 
 const colors = {
-  success: 'bg-green-50 border-green-200 text-green-800',
-  error: 'bg-red-50 border-red-200 text-red-800',
-  info: 'bg-blue-50 border-blue-200 text-blue-800',
+  success: 'bg-[#b7efb2] border-black/8 text-[#111111]',
+  error: 'bg-[#ffd7f0] border-black/8 text-[#111111]',
+  info: 'bg-[#e2ddfd] border-black/8 text-[#2e2460]',
 };
 
 const iconColors = {
-  success: 'text-green-500',
-  error: 'text-red-500',
-  info: 'text-blue-500',
+  success: 'text-[#111111]',
+  error: 'text-[#e16540]',
+  info: 'text-[#2e2460]',
 };
 
 export default function Toast({ message, type = 'info', onClose, duration = 3000 }) {
@@ -31,11 +31,11 @@ export default function Toast({ message, type = 'info', onClose, duration = 3000
 
   return (
     <div
-      className={`fixed top-4 right-4 flex items-center gap-3 px-4 py-3 rounded-lg border shadow-lg z-50 ${colors[type]}`}
+      className={`fixed right-4 top-4 z-50 flex items-center gap-3 rounded-xl border px-4 py-3 shadow-[var(--shadow-ample-xl)] ${colors[type]}`}
     >
       <Icon size={20} className={iconColors[type]} />
       <span className="text-sm font-medium">{message}</span>
-      <button onClick={onClose} className="p-1 hover:bg-black/5 rounded">
+      <button onClick={onClose} className="rounded-lg p-1 hover:bg-black/5">
         <X size={16} />
       </button>
     </div>

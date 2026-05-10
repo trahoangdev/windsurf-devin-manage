@@ -14,17 +14,18 @@ import {
 import { useEffect, useRef, useState } from 'react';
 
 const commonItems = [
-  { id: 'refreshToken', label: 'Refresh Token', icon: RefreshCw, color: 'text-blue-500' },
+  { id: 'refreshToken', label: 'Refresh Token', icon: RefreshCw, color: 'text-[#328efa]' },
   { id: 'editPassword', label: 'Edit Local Password', icon: Key, color: 'text-gray-600' },
   { id: 'viewDetails', label: 'View Details', icon: Eye, color: 'text-gray-600' },
   { id: 'refreshPoints', label: 'Refresh Credits', icon: Zap, color: 'text-gray-600' },
   { id: 'exportAccount', label: 'Export Account', icon: Download, color: 'text-gray-600' },
-  { id: 'getCardLink', label: 'Get Card Link', icon: CreditCard, color: 'text-green-500' },
+  { id: 'getCardLink', label: 'Get Card Link', icon: CreditCard, color: 'text-[#47d096]' },
   { divider: true },
 ];
 
 const devinItems = [
-  { id: 'refreshToken', label: 'Refresh Devin Token', icon: RefreshCw, color: 'text-indigo-500' },
+  { id: 'refreshToken', label: 'Refresh Devin Token', icon: RefreshCw, color: 'text-[#2e2460]' },
+  { id: 'openUsage', label: 'Open Usage Page', icon: CreditCard, color: 'text-[#e16540]' },
   { id: 'viewDetails', label: 'View Details', icon: Eye, color: 'text-gray-600' },
   { divider: true },
 ];
@@ -79,13 +80,13 @@ export default function ActionMenu({ account, onClose, onAction }) {
     onClose();
   };
 
-  const isDevin = account.type?.toLowerCase() === 'devin';
+  const isDevin = account.devinEmail || account.windsurfSessionToken || account.type?.toLowerCase() === 'devin';
   const menuItems = isDevin ? [...devinItems, ...copyItems, deleteItem] : [...commonItems, ...copyItems, deleteItem];
 
   return (
     <div
       ref={menuRef}
-      className="fixed w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50 max-h-96 overflow-y-auto"
+      className="fixed z-50 max-h-96 w-56 overflow-y-auto rounded-xl border border-black/8 bg-white/95 py-2 shadow-[var(--shadow-ample-xl)] backdrop-blur"
       style={{ top: position.top, right: position.right }}
     >
       {menuItems.map((item, index) =>
@@ -95,7 +96,7 @@ export default function ActionMenu({ account, onClose, onAction }) {
           <button
             key={item.id}
             onClick={() => handleClick(item.id)}
-            className={`w-full px-4 py-2 text-left text-sm flex items-center gap-3 hover:bg-gray-50 ${item.color}`}
+            className={`mx-1.5 flex w-[calc(100%-12px)] items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors hover:bg-[#f4f3ef] ${item.color}`}
           >
             <item.icon size={14} />
             {item.label}

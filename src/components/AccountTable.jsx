@@ -5,23 +5,23 @@ import ActionMenu from './ActionMenu';
 const GROUP_ORDER = ['Pro', 'Enterprise', 'Teams', 'Trial', 'Free', 'Devin', 'Other'];
 
 const GROUP_COLORS = {
-  Pro: { bg: 'bg-blue-50', text: 'text-blue-600', border: 'border-l-blue-500' },
-  Enterprise: { bg: 'bg-purple-50', text: 'text-purple-600', border: 'border-l-purple-500' },
-  Teams: { bg: 'bg-orange-50', text: 'text-orange-600', border: 'border-l-orange-500' },
-  Trial: { bg: 'bg-green-50', text: 'text-green-600', border: 'border-l-green-500' },
-  Free: { bg: 'bg-gray-50', text: 'text-gray-600', border: 'border-l-gray-400' },
-  Devin: { bg: 'bg-indigo-50', text: 'text-indigo-600', border: 'border-l-indigo-500' },
-  Other: { bg: 'bg-gray-50', text: 'text-gray-500', border: 'border-l-gray-300' },
+  Pro: { bg: 'bg-[#e2ddfd]', text: 'text-[#2e2460]', border: 'border-l-[#2e2460]' },
+  Enterprise: { bg: 'bg-[#ffd7f0]', text: 'text-[#111111]', border: 'border-l-[#e16540]' },
+  Teams: { bg: 'bg-[#ffef99]', text: 'text-[#111111]', border: 'border-l-[#fbc768]' },
+  Trial: { bg: 'bg-[#b7efb2]', text: 'text-[#111111]', border: 'border-l-[#47d096]' },
+  Free: { bg: 'bg-[#f4f3ef]', text: 'text-[#6d6c6b]', border: 'border-l-[#6d6c6b]' },
+  Devin: { bg: 'bg-[#e2ddfd]', text: 'text-[#2e2460]', border: 'border-l-[#2e2460]' },
+  Other: { bg: 'bg-[#f4f3ef]', text: 'text-[#6d6c6b]', border: 'border-l-[#ecebea]' },
 };
 
 function getTokenStatus(account) {
   if (!account.apiKey) {
-    return { text: 'Not Retrieved', color: 'text-gray-400' };
+    return { text: 'Not Retrieved', color: 'bg-[#f4f3ef] text-[#6d6c6b]' };
   }
   if (!account.refreshToken) {
-    return { text: 'Incomplete', color: 'text-yellow-500' };
+    return { text: 'Incomplete', color: 'bg-[#ffef99] text-[#111111]' };
   }
-  return { text: 'OK', color: 'text-green-500' };
+  return { text: 'OK', color: 'bg-[#b7efb2] text-[#111111]' };
 }
 
 function AccountRow({ account, index, onAction }) {
@@ -35,60 +35,60 @@ function AccountRow({ account, index, onAction }) {
     : '-';
 
   return (
-    <tr className="border-b border-gray-100 hover:bg-gray-50 transition-colors">
-      <td className="px-4 py-3 text-gray-500 text-sm">{index}</td>
-      <td className="px-4 py-3 text-gray-800">{account.email}</td>
+    <tr className="border-b border-black/5 transition-colors hover:bg-[#f4f3ef]/70">
+      <td className="px-4 py-4 text-sm text-[#6d6c6b]">{index}</td>
+      <td className="px-4 py-4 text-sm font-medium text-[#111111]">{account.email}</td>
       <td className="px-4 py-3">
         <div className="flex items-center gap-2">
-          <span className="font-mono text-gray-600">
+          <span className="font-mono text-sm text-[#6d6c6b]">
             {showPassword ? account.password : '••••••'}
           </span>
           <button
             onClick={() => setShowPassword(!showPassword)}
-            className="p-1 hover:bg-gray-100 rounded text-gray-400 hover:text-gray-600"
+            className="rounded-lg p-1 text-[#6d6c6b] hover:bg-[#f4f3ef] hover:text-[#111111]"
           >
             {showPassword ? <EyeOff size={14} /> : <Eye size={14} />}
           </button>
         </div>
       </td>
       <td className="px-4 py-3">
-        <span className="text-gray-700">{account.type || '-'}</span>
+        <span className="rounded-full bg-[#f4f3ef] px-2.5 py-1 text-xs font-medium text-[#111111]">{account.type || '-'}</span>
       </td>
-      <td className="px-4 py-3 text-gray-700 text-center">
+      <td className="px-4 py-4 text-center text-sm text-[#111111]">
         {account.credits !== undefined ? account.credits : '-'}
       </td>
-      <td className="px-4 py-3 text-gray-700 text-center">
+      <td className="px-4 py-4 text-center text-sm text-[#111111]">
         {account.usedCredits !== undefined ? account.usedCredits : '-'}
       </td>
-      <td className="px-4 py-3 text-gray-700 text-center">
+      <td className="px-4 py-4 text-center text-sm text-[#111111]">
         {account.credits !== undefined && account.usedCredits !== undefined
           ? account.credits - account.usedCredits
           : '-'}
       </td>
-      <td className="px-4 py-3 text-center">
+      <td className="px-4 py-4 text-center">
         <span
-          className={`${
+          className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
             account.usage > 80
-              ? 'text-red-500'
+              ? 'bg-[#ffd7f0] text-[#111111]'
               : account.usage > 50
-              ? 'text-yellow-500'
-              : 'text-green-500'
+              ? 'bg-[#ffef99] text-[#111111]'
+              : 'bg-[#b7efb2] text-[#111111]'
           }`}
         >
           {usage}
         </span>
       </td>
-      <td className="px-4 py-3 text-gray-600 text-sm">{expiryDate}</td>
-      <td className="px-4 py-3">
-        <span className={tokenStatus.color}>Token {tokenStatus.text}</span>
+      <td className="px-4 py-4 text-sm text-[#6d6c6b]">{expiryDate}</td>
+      <td className="px-4 py-4">
+        <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${tokenStatus.color}`}>Token {tokenStatus.text}</span>
       </td>
-      <td className="px-4 py-3 text-gray-500 text-sm max-w-32 truncate">
+      <td className="max-w-32 truncate px-4 py-4 text-sm text-[#6d6c6b]">
         {account.note || '-'}
       </td>
-      <td className="px-4 py-3 relative">
+      <td className="relative px-4 py-4">
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="p-2 hover:bg-gray-100 rounded-lg text-gray-500 hover:text-gray-700"
+          className="rounded-lg p-2 text-[#6d6c6b] hover:bg-[#f4f3ef] hover:text-[#111111]"
         >
           <MoreVertical size={16} />
         </button>
@@ -114,10 +114,10 @@ function AccountGroup({ type, accounts, startIndex, onAction }) {
       <tr>
         <td
           colSpan={12}
-          className={`px-4 py-2 ${colors.bg} ${colors.text} border-l-3 ${colors.border}`}
+          className={`border-l-4 px-4 py-2.5 ${colors.bg} ${colors.text} ${colors.border}`}
         >
-          <span className="font-medium">{type}</span>
-          <span className="ml-2 text-sm opacity-70">({accounts.length})</span>
+          <span className="text-xs font-bold uppercase tracking-[0.16em]">{type}</span>
+          <span className="ml-2 text-xs opacity-70">({accounts.length})</span>
         </td>
       </tr>
       {accounts.map((account, idx) => (
@@ -145,41 +145,41 @@ export default function AccountTable({ groupedAccounts, onAction }) {
     <div className="overflow-x-auto">
       <table className="w-full">
         <thead>
-          <tr className="bg-gray-50 border-b border-gray-200">
-            <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+          <tr className="border-b border-black/8 bg-[#f4f3ef]">
+            <th className="px-4 py-3 text-left text-[10px] font-bold uppercase tracking-[0.18em] text-[#6d6c6b]">
               ID
             </th>
-            <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th className="px-4 py-3 text-left text-[10px] font-bold uppercase tracking-[0.18em] text-[#6d6c6b]">
               Email
             </th>
-            <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th className="px-4 py-3 text-left text-[10px] font-bold uppercase tracking-[0.18em] text-[#6d6c6b]">
               Password
             </th>
-            <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th className="px-4 py-3 text-left text-[10px] font-bold uppercase tracking-[0.18em] text-[#6d6c6b]">
               Type
             </th>
-            <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th className="px-4 py-3 text-center text-[10px] font-bold uppercase tracking-[0.18em] text-[#6d6c6b]">
               Credits
             </th>
-            <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th className="px-4 py-3 text-center text-[10px] font-bold uppercase tracking-[0.18em] text-[#6d6c6b]">
               Used
             </th>
-            <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th className="px-4 py-3 text-center text-[10px] font-bold uppercase tracking-[0.18em] text-[#6d6c6b]">
               Remaining
             </th>
-            <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th className="px-4 py-3 text-center text-[10px] font-bold uppercase tracking-[0.18em] text-[#6d6c6b]">
               Usage
             </th>
-            <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th className="px-4 py-3 text-left text-[10px] font-bold uppercase tracking-[0.18em] text-[#6d6c6b]">
               Expiry Date
             </th>
-            <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th className="px-4 py-3 text-left text-[10px] font-bold uppercase tracking-[0.18em] text-[#6d6c6b]">
               TOKEN
             </th>
-            <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th className="px-4 py-3 text-left text-[10px] font-bold uppercase tracking-[0.18em] text-[#6d6c6b]">
               Note
             </th>
-            <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th className="px-4 py-3 text-left text-[10px] font-bold uppercase tracking-[0.18em] text-[#6d6c6b]">
               Actions
             </th>
           </tr>

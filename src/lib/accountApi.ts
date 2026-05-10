@@ -137,19 +137,19 @@ export const AccountApi = {
       const expiresAt = planStatus.planEnd || planStatus.expiresAt || null;
 
       const promptCredits = Math.round((planStatus.availablePromptCredits || 0) / 100);
-      const flexCredits = Math.round((planStatus.availableFlexCredits || 0) / 100);
-      const totalCredits = promptCredits + flexCredits;
+      const flowCredits = Math.round((planStatus.availableFlowCredits || 0) / 100);
+      const totalCredits = promptCredits + flowCredits;
 
-      const usedPromptCredits = Math.round((planStatus.usedPromptCredits || 0) / 100);
-      const usedFlexCredits = Math.round((planStatus.usedFlexCredits || 0) / 100);
-      const usedCredits = usedPromptCredits + usedFlexCredits;
+      const dailyRemaining = planStatus.dailyQuotaRemainingPercent ?? 100;
+      const usagePercentage = Math.round(100 - dailyRemaining);
+      const usedCredits = Math.round(totalCredits * (100 - dailyRemaining) / 100);
 
       return {
         success: true,
         planName: planStatus.planInfo?.planName || 'Free',
         totalCredits,
         usedCredits,
-        usagePercentage: totalCredits > 0 ? Math.round((usedCredits / totalCredits) * 100) : 0,
+        usagePercentage,
         expiresAt,
       };
     } catch (error) {
